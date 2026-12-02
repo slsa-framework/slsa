@@ -1,6 +1,6 @@
 ---
 title: "The Next Chapter: What comes after slsa-github-generator and slsa-verifier"
-author: "Adolfo García Veytia (puerco)"
+author: "Adolfo García Veytia (Carabiner Systems)"
 is_guest_post: false
 excerpt: "slsa-github-generator and slsa-verifier got SLSA off the ground, and both are now deprecated. This post introduces the five layers of the SLSA tooling stack that replaces them: specs and protos, libraries, a pluggable attester and verifier, composable actions, and a home for ecosystem builders. It also looks back at why the tooling is evolving."
 ---
@@ -14,7 +14,7 @@ next generation of tooling and what the project will and will not build
 from here on. It closes with a look back at what the old tools did for the
 project and why the tooling is evolving.
 
-First, the part that matters most. These two tools are the reason SLSA
+First, the part that matters most. The legacy tools are the reason SLSA
 exists as something you can run rather than something you can read. In
 2022 there was no way to get signed, Build Level 3 provenance out of a CI
 system without writing it yourself. The generator and the verifier made it
@@ -32,16 +32,16 @@ the reusable workflows keep running until GitHub retires something under
 them. But all development work now goes into the new tooling, so we
 encourage you to migrate:
 
-- **If you produce provenance with `slsa-github-generator`**: replace its
+-   **If you produce provenance with `slsa-github-generator`**: replace its
   workflows with the attester's reusable workflow from
   [slsa-framework/actions](https://github.com/slsa-framework/actions). You
   keep your own build, and the artifacts it uploads are attested
   automatically.
-- **If you verify provenance with `slsa-verifier`**: switch to the new
+-   **If you verify provenance with `slsa-verifier`**: switch to the new
   [verifier](https://github.com/slsa-framework/verifier). It reads
   everything the old generator ever produced, so you can switch before any
   producer has moved.
-- **If you maintain tooling that detects or consumes SLSA provenance**: note
+-   **If you maintain tooling that detects or consumes SLSA provenance**: note
   that the new tools do not prescribe where attestations are stored. Look
   for them in the package registry, in the GitHub release assets and in the
   GitHub artifact attestations API.
@@ -52,10 +52,13 @@ every flag.
 ## The Tooling Cake
 
 At its core, the SLSA evolution means we move from maintaining products to
-maintaining the foundations those products were built from. The plan is a
-stack of five layers. Each built only from the layer below it. Each usable
+maintaining the foundations those products were built from. The plan, initially
+presented at
+[OpenSSF Community Day Europe 2026](https://youtu.be/pk1Yhn9xabs?list=PLDEhySvXRac0),
+is a stack of five layers. Each built only from the layer below it and usable
 on its own:
 
+<!-- markdownlint-disable-next-line MD001 -->
 #### Docs and definitions
 
 The specification, the protobuf definitions of every attestation format, and
@@ -82,10 +85,10 @@ and in GitHub Actions can watch a workflow run and attest the artifacts it
 produced. Artifacts can be read as subjects from binaries, workflow artifacts,
 release assets and SBOMs. The verifier checks build provenance, source provenance
 and VSAs with one command each, and computes the SLSA level from a catalog of
-controls written in YAML and CEL rather than hardcoded in Go: the catalog is 31
-files, and the builder registry that binds a builder identity to its signer is
-an 83 line YAML file listing seven builders, the old generator's workflows among
-them. Adding a builder or a check is a data change.
+controls written in YAML and CEL rather than hardcoded in Go. It also has a known
+builder registry that binds a builder identity to its signer initially shipping
+with seven builders, the old generator's workflows among them. Adding a new builder
+or a check is merely a data change.
 
 #### Composable services
 
