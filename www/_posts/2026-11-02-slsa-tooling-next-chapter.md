@@ -58,8 +58,7 @@ presented at
 is a stack of five layers. Each built only from the layer below it and usable
 on its own:
 
-<!-- markdownlint-disable-next-line MD001 -->
-#### Docs and definitions
+### Docs and definitions
 
 The specification, the protobuf definitions of every attestation format, and
 agent skills that describe the attesting and verification processes. The
@@ -67,7 +66,7 @@ protobuf definitions now live in
 [slsa-framework/protos](https://github.com/slsa-framework/protos) and are
 the single source of truth for the types every layer above uses.
 
-#### Developer tools
+### Developer tools
 
 Go type libraries generated from those definitions, plus libraries to generate,
 sign and verify attestations, and conformance validators so a third party
@@ -77,7 +76,7 @@ formats correctly. The
 [verifier](https://github.com/slsa-framework/verifier) repositories are
 libraries first.
 
-#### Command line utilities
+### Command line utilities
 
 The attester, the verifier and sourcetool are thin binaries over those libraries.
 The attester generates build provenance and VSAs, signs with Sigstore or keys,
@@ -90,7 +89,7 @@ builder registry that binds a builder identity to its signer initially shipping
 with seven builders, the old generator's workflows among them. Adding a new builder
 or a check is merely a data change.
 
-#### Composable services
+### Composable services
 
 The actions in
 [slsa-framework/actions](https://github.com/slsa-framework/actions): a
@@ -107,7 +106,7 @@ the whole software supply chain, on every platform, and the layers below
 the actions are what make that possible. The actions are the frosting. The
 cake is our new set of libraries.
 
-#### Integration framework
+### Integration framework
 
 The top of the later stack is where ecosystem builders belong and, from now on,
 the project will not own them. An ecosystem-specific builder that wants SLSA
