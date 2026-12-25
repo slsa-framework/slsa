@@ -1,0 +1,53 @@
+# Community-maintained list of SLSA implementations, platforms, and demos.
+#
+# To add an entry, submit a pull request adding an item in alphabetical order:
+#
+# - name: Project name
+#   url: https://example.com
+#   category: Builder | Verifier | Builder / Verifier | Demo
+#   description: Brief description of how the tool supports SLSA.
+
+- name: FRSCA
+  url: https://github.com/buildsec/frsca
+  category: Builder
+  description: OpenSSF build pipeline project for generating signed SLSA provenance.
+
+- name: GitHub Artifact Attestations
+  url: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations
+  category: Builder / Verifier
+  description: Built-in GitHub Actions provenance generation and GitHub CLI verification.
+
+- name: Google Cloud Build
+  url: https://docs.cloud.google.com/build/docs/securing-builds/generate-validate-build-provenance
+  category: Builder
+  description: Managed build service that generates signed SLSA build provenance.
+
+- name: Konflux
+  url: https://konflux-ci.dev/
+  category: Builder
+  description: Build platform producing SLSA provenance with Tekton and Tekton Chains.
+
+- name: SLSA Actions
+  url: https://github.com/slsa-framework/actions
+  category: Builder / Verifier
+  description: Composable GitHub Actions workflows for attesting and verifying SLSA levels.
+
+- name: SLSA Attester
+  url: https://github.com/slsa-framework/attester
+  category: Builder
+  description: Pluggable Go library and CLI for generating and signing SLSA build provenance and VSAs.
+
+- name: SLSA Verifier
+  url: https://github.com/slsa-framework/verifier
+  category: Verifier
+  description: Pluggable Go library and CLI for verifying SLSA build provenance, source provenance, and VSAs.
+
+- name: SLSA Workshop
+  url: https://github.com/slsa-framework/oss-na24-slsa-workshop
+  category: Demo
+  description: Archived OSS NA 2024 end-to-end demonstration of generating and verifying SLSA provenance.
+
+- name: Tekton Chains
+  url: https://tekton.dev/docs/chains/
+  category: Builder
+  description: Kubernetes controller that observes Tekton builds and generates signed provenance.
