@@ -419,7 +419,11 @@
   - title: For infrastructure providers
     url: /how-to/how-to-infra
     description:  How to implement SLSA in source, build, and package platforms
-
+    
+  - title: Implementations
+    url: /how-to/implementations
+    description: Tools, platforms, and demos that support SLSA
+    
 - title: Specification stages
   url: /spec-stages
 
